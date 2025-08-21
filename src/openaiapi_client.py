@@ -1,8 +1,6 @@
-import asyncio
-import sys
-from openai import AsyncOpenAI
 from config import OPENAI_API_KEY
-
+from openai import AsyncOpenAI, OpenAIError
+import asyncio
 
 class OpenAiClient:
     def __init__(self):
@@ -18,19 +16,13 @@ class OpenAiClient:
                 ]
             )
             return response.choices[0].message.content
-        except Exception as e:
-            print(f"Error: {e}")
+        except OpenAIError as e:
             raise
 
 async def main():
     client = OpenAiClient()
-    reply = await client.ask("Hi, what's up? What is the capital of Ukraine?")
+    reply = await client.ask("Hi, whats up? What is the capital of Ukraine?")
     print(reply)
 
-#if __name__ == "__main__":
-#   asyncio.run(main())
-
 if __name__ == "__main__":
-    if sys.platform.startswith("win"):
-        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     asyncio.run(main())
