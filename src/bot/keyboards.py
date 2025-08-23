@@ -11,7 +11,7 @@ def get_talk_keyboard():
         [InlineKeyboardButton("Курт Кобейн", callback_data='talk_cobain')],
         [InlineKeyboardButton("Стівен Хокінг", callback_data='talk_hawking')],
         [InlineKeyboardButton("Фрідріх Ніцше", callback_data='talk_nietzsche')],
-        [InlineKeyboardButton("Фредді Мерк'юрі", callback_data='talk_queen')],
+        [InlineKeyboardButton("Єлизавета II", callback_data='talk_queen')],
         [InlineKeyboardButton("Дж.Р.Р. Толкін", callback_data='talk_tolkien')]
     ])
 
@@ -39,6 +39,12 @@ def get_translation_language_keyboard():
         [InlineKeyboardButton("Французька", callback_data="translate_fr")],
         [InlineKeyboardButton("Завершити", callback_data="finish")]
     ])
+
+def get_training_keyboard():
+    keyboard = [
+        [InlineKeyboardButton("🔁 Ще слово", callback_data="more_word")]
+    ]
+    return InlineKeyboardMarkup(keyboard)
 
 def get_finish_keyboard():
     return InlineKeyboardMarkup([
