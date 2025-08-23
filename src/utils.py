@@ -1,18 +1,19 @@
 from config import path_to_messages, path_to_images, path_to_prompts
-from telegram import BotCommand, MenuButtonCommands, BotCommandScopeChat
-from telegram import Update
+from telegram import BotCommand, MenuButtonCommands, BotCommandScopeChat, Update
 from telegram.ext import ContextTypes
-from functools import wraps
 import logging
 
 def safe_handler(func):
-    @wraps(func)
-    async def wrapper(update, context):
+    async def wrapper(*args, **kwargs):
         try:
-            await func(update, context)
+            await func(*args, **kwargs)
         except Exception as e:
-            logging.error(f"Error in {func.__name__}: {e}")
-            await update.message.reply_text("Вибачте, сталася помилка. Спробуйте пізніше.")
+            logging.error(f"Помилка: {e}")
+            import traceback
+            logging.error(traceback.format_exc())
+            update = args[0] if args else None
+            if update and hasattr(update, "message"):
+                await update.message.reply_text("Виникла помилка. Спробуйте ще раз.")
     return wrapper
 
 def load_messages(name: str) -> str:

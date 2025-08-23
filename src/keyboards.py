@@ -17,17 +17,27 @@ def get_talk_keyboard():
 
 def get_quiz_topic_keyboard():
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("Історія", callback_data='quiz_history')],
-        [InlineKeyboardButton("Наука", callback_data='quiz_science')],
-        [InlineKeyboardButton("Мистецтво", callback_data='quiz_art')],
-        [InlineKeyboardButton("Спорт", callback_data='quiz_sport')]
+        [InlineKeyboardButton("Python", callback_data='quiz_prog')],
+        [InlineKeyboardButton("Математичні теорії", callback_data='quiz_math')],
+        [InlineKeyboardButton("Біологія", callback_data='quiz_biology')],
+        [InlineKeyboardButton("Закінчити", callback_data='finish')]
     ])
 
-def get_quiz_answer_keyboard(topic):
+def get_quiz_options_keyboard(topic: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("Ще питання", callback_data=f'quiz_{topic}')],
-        [InlineKeyboardButton("Змінити тему", callback_data='quiz_change_topic')],
-        [InlineKeyboardButton("Закінчити", callback_data='finish')]
+        [InlineKeyboardButton("A", callback_data=f"quiz_answer_{topic}_A")],
+        [InlineKeyboardButton("B", callback_data=f"quiz_answer_{topic}_B")],
+        [InlineKeyboardButton("C", callback_data=f"quiz_answer_{topic}_C")],
+        [InlineKeyboardButton("D", callback_data=f"quiz_answer_{topic}_D")],
+        [InlineKeyboardButton("Змінити тему", callback_data="quiz_change_topic")]
+    ])
+
+def get_translation_language_keyboard():
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton("Англійська", callback_data="translate_en")],
+        [InlineKeyboardButton("Німецька", callback_data="translate_de")],
+        [InlineKeyboardButton("Французька", callback_data="translate_fr")],
+        [InlineKeyboardButton("Завершити", callback_data="finish")]
     ])
 
 def get_finish_keyboard():
